@@ -114,7 +114,8 @@ public class Internal implements AdminsTools {
         if (unusable()) return;
         unit.select(false, true, false, (target, team, unit, amount) -> {
             if (!canCreate(team, unit)) return;
-            target.unit().spawnedByCore(true);
+            var oUnit = target.unit();
+            if (oUnit != null) oUnit.spawnedByCore(true);
             target.unit(unit.spawn(team, target));
             units.refresh();
         });
